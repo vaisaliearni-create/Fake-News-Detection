@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake News Detection System</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #141E30, #243B55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card {
+        background: #ffffff;
+        width: 500px;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        text-align: center;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(40px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+        margin-bottom: 10px;
+        color: #243B55;
+    }
+
+    p {
+        margin-bottom: 20px;
+        color: #555;
+        font-size: 14px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 130px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        padding: 12px;
+        font-size: 15px;
+        resize: none;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    textarea:focus {
+        border-color: #243B55;
+        box-shadow: 0 0 5px rgba(36,59,85,0.5);
+    }
+
+    button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        color: white;
+        background: linear-gradient(to right, #141E30, #243B55);
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .real {
+        color: green;
+    }
+
+    .fake {
+        color: red;
+    }
+
+    .confidence {
+        margin-top: 8px;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #888;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>📰 Fake News Detector</h1>
+    <p>Enter a news statement to check whether it is Real or Fake</p>
+
+    <form action="/predict" method="post">
+        <textarea name="news" placeholder="Type or paste news content here..."></textarea>
+        <button type="submit">Check News</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <span class="{{ 'real' if 'REAL' in prediction else 'fake' }}">
+                {{ prediction }}
+            </span>
+        </div>
+        
+
+        <div class="confidence">
+            Confidence: {{ confidence }}%
+        </div>
+
+        {% if history %}
+    <div style="margin-top:25px; text-align:left;">
+        <h3>🕘 Recent Searches</h3>
+        <ul style="list-style:none; padding:0;">
+            {% for item in history %}
+                <li style="background:#f2f2f2; margin:5px 0; padding:10px; border-radius:10px;">
+                    <b>{{ item.text }}</b><br>
+                    <span style="color:green;" 
+                        class="{{ 'real' if 'REAL' in item.result else 'fake' }}">
+                        {{ item.result }}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+    {% endif %}
+
+    <div class="footer">
+        Mini Project • Machine Learning + Flask
+    </div>
+</div>
+
+</body>
+</html>
